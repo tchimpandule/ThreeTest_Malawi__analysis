@@ -1,0 +1,97 @@
+Changes made to the analysis scripts for sharing. File locations were changed; the one analysis removed is listed at the end.
+
+01_data_loading: setwd("C:/Users/tchimpandule/Desktop/PhD Project folder")  ->  # setwd() removed: file locations use here()
+01_data_loading: here("data", "processed", "dhamis_facility.feather")  ->  here("Data", "processed", "dhamis_facility.feather")
+01_data_loading: here("data","raw", "HTS.csv")  ->  here("Data", "raw", "HTS.csv")
+01_data_loading: "data/processed/hts_merged.feather"  ->  here("Data", "processed", "hts_merged.feather")
+01_data_loading: from Scripts\Main Data loading.R
+02_analytic_dataset: "/Users/tiwongechimpandule/Desktop/PhD Project folder/data/processed/hts_merged.feather"  ->  here::here("Data", "processed", "hts_merged.feather")
+02_analytic_dataset: out_dir <- "/Users/tiwongechimpandule/Desktop/PhD Project folder/data/processed/"  ->  out_dir <- here::here("Data", "processed")
+02_analytic_dataset: "Table_A_Inclusion_Exclusion_Summary.docx"  ->  file.path(OUT, "Table_A_Inclusion_Exclusion_Summary.docx")
+02_analytic_dataset: "Table_B_Detailed_Misinterpretations_ALL.docx"  ->  file.path(OUT, "Table_B_Detailed_Misinterpretations_ALL.docx")
+02_analytic_dataset: "Table_C_Detailed_IncorrectAlgorithm_FinalResultGiven_ALL.docx"  ->  file.path(OUT, "Table_C_Detailed_IncorrectAlgorithm_FinalResultGiven_ALL.docx")
+02_analytic_dataset: "HTS_AnalyticCohort_Inclusion_Exclusion_Report.docx"  ->  file.path(OUT, "HTS_AnalyticCohort_Inclusion_Exclusion_Report.docx")
+02_analytic_dataset: "HTS_Inclusion_Exclusion_Tables.xlsx"  ->  file.path(OUT, "HTS_Inclusion_Exclusion_Tables.xlsx")
+02_analytic_dataset: from Scripts\Detailed_analytic_2.R
+03_flowchart: "C:/Users/tchimpandule/OneDrive - Department of HIV and AIDS, MOH Malawi/Tiwonge PhD - PhD Project folder/Data/processed/hts_final_analytic.rds"  ->  here::here("Data", "processed", "hts_final_analytic.rds")
+03_flowchart: from Three-test revision and Unigold deck (Claude session)\revision_work\repro\scripts\03_flowchart_2.R
+04_table1_ppv: "C:/Users/tchimpandule/OneDrive - Department of HIV and AIDS, MOH Malawi/Tiwonge PhD - PhD Project folder/Data/processed/hts_final_analytic.rds"  ->  here::here("Data", "processed", "hts_final_analytic.rds")
+04_table1_ppv: "Top_Level_Diagnostic_Summary.html"  ->  file.path(OUT, "Top_Level_Diagnostic_Summary.html")
+04_table1_ppv: "Appendix_ThreeTest_Diagnostic_Overview_BySubgroup.html"  ->  file.path(OUT, "Appendix_ThreeTest_Diagnostic_Overview_BySubgroup.html")
+04_table1_ppv: from Three-test revision and Unigold deck (Claude session)\revision_work\repro\scripts\02_updated_ppv.R
+06_adjustment_factor: "C:/Users/tchimpandule/OneDrive - Department of HIV and AIDS, MOH Malawi/Tiwonge PhD - PhD Project folder/Data/raw/Lab_Inconclusive_dataset.dta"  ->  here::here("Data", "raw", "Lab_Inconclusive_dataset.dta")
+06_adjustment_factor: "C:/Users/tchimpandule/OneDrive - Department of HIV and AIDS, MOH Malawi/Tiwonge PhD - PhD Project folder/Data/processed/hts_merged.feather"  ->  here::here("Data", "processed", "hts_merged.feather")
+06_adjustment_factor: hts_parquet_dir <- "hts_merged_parquet"  ->  hts_parquet_dir <- here::here("Data", "processed", "hts_merged_parquet")
+06_adjustment_factor: output_dir <- "adjustment_factor"  ->  output_dir <- OUT
+06_adjustment_factor: from Three-test revision and Unigold deck (Claude session)\revision_work\repro\scripts\08_inconclusive_analysis_3.R
+07_figure_S5: "repro/out/adjustment_factor/adjustment_factor_results.csv"  ->  here::here("output", "06_adjustment_factor", "adjustment_factor_results.csv")
+07_figure_S5: "repro/out/adjustment_factor/figure_S5_adjustment_by_group.png"  ->  file.path(OUT, "figure_S5_adjustment_by_group.png")
+07_figure_S5: from Three-test revision and Unigold deck (Claude session)\revision_work\repro\scripts\14_figure_S5_adjustment_by_group.R
+08_reviewer_checks: proj <- "C:/Users/tchimpandule/OneDrive - Department of HIV and AIDS, MOH Malawi/Tiwonge PhD - PhD Project folder"  ->  proj <- here::here()
+08_reviewer_checks: "Data/processed/  ->  "Data", "processed", "  (3 times)
+08_reviewer_checks: "r64_missingness.csv"  ->  file.path(OUT, "r64_missingness.csv")
+08_reviewer_checks: "r64_lasttest_by_timecat.csv"  ->  file.path(OUT, "r64_lasttest_by_timecat.csv")
+08_reviewer_checks: "r2_previous_result_by_timecat.csv"  ->  file.path(OUT, "r2_previous_result_by_timecat.csv")
+08_reviewer_checks: from Three-test revision and Unigold deck (Claude session)\revision_work\repro\scripts\09_reviewer_checks.R
+09_table2_regression: proj <- "C:/Users/tchimpandule/OneDrive - Department of HIV and AIDS, MOH Malawi/Tiwonge PhD - PhD Project folder"  ->  proj <- here::here()
+09_table2_regression: "Data/processed/  ->  "Data", "processed", "
+09_table2_regression: outdir <- "repro/out/table2_missing_category"  ->  outdir <- OUT
+09_table2_regression: from Three-test revision and Unigold deck (Claude session)\revision_work\repro\scripts\15_table2_missing_category.R
+11_costs: "C:/Users/tchimpandule/OneDrive - Department of HIV and AIDS, MOH Malawi/Tiwonge PhD - PhD Project folder/Data/processed/hts_final_analytic.rds"  ->  here::here("Data", "processed", "hts_final_analytic.rds")
+11_costs: "Programme_Cost_Results_3test_vs_2test_revised_costing.docx"  ->  file.path(OUT, "Programme_Cost_Results_3test_vs_2test_revised_costing.docx")
+11_costs: "Programme_Cost_Results_3test_vs_2test_revised_costing.xlsx"  ->  file.path(OUT, "Programme_Cost_Results_3test_vs_2test_revised_costing.xlsx")
+11_costs: "Programme_Cost_Sensitivity_Outputs_revised_costing.xlsx"  ->  file.path(OUT, "Programme_Cost_Sensitivity_Outputs_revised_costing.xlsx")
+11_costs: "Figure_Sensitivity_IncrementalCost_revised_costing.tiff"  ->  file.path(OUT, "Figure_Sensitivity_IncrementalCost_revised_costing.tiff")
+11_costs: "Figure_Sensitivity_BreakEven_revised_costing.tiff"  ->  file.path(OUT, "Figure_Sensitivity_BreakEven_revised_costing.tiff")
+11_costs: "Figure_Sensitivity_IncrementalCost_revised_costing.pdf"  ->  file.path(OUT, "Figure_Sensitivity_IncrementalCost_revised_costing.pdf")
+11_costs: "Figure_Sensitivity_BreakEven_revised_costing.pdf"  ->  file.path(OUT, "Figure_Sensitivity_BreakEven_revised_costing.pdf")
+11_costs: "Figure_Sensitivity_IncrementalCost_revised_costing.png"  ->  file.path(OUT, "Figure_Sensitivity_IncrementalCost_revised_costing.png")
+11_costs: "Figure_Sensitivity_BreakEven_revised_costing.png"  ->  file.path(OUT, "Figure_Sensitivity_BreakEven_revised_costing.png")
+11_costs: from Three-test revision and Unigold deck (Claude session)\revision_work\repro\scripts\06_updatedcost_inflated2025.R
+12_uncertainty_psa: proj <- "C:/Users/tchimpandule/OneDrive - Department of HIV and AIDS, MOH Malawi/Tiwonge PhD - PhD Project folder"  ->  proj <- here::here()
+12_uncertainty_psa: "Data/processed/  ->  "Data", "processed", "
+12_uncertainty_psa: "psa_draws.csv"  ->  file.path(OUT, "psa_draws.csv")
+12_uncertainty_psa: "adjustment_factor_scenarios.csv"  ->  file.path(OUT, "adjustment_factor_scenarios.csv")
+12_uncertainty_psa: "verification_duration_grid.csv"  ->  file.path(OUT, "verification_duration_grid.csv")
+12_uncertainty_psa: from Three-test revision and Unigold deck (Claude session)\revision_work\repro\scripts\10_uncertainty_and_psa_inflated2025.R
+11_costs, section 20 (table 3 full costs): df <- readRDS("C:/Users/tchimpandule/OneDrive - Department of HIV and AIDS, MOH Malawi/Tiwonge PhD - PhD Project folder/Data/processed/hts_final_analytic.rds")  ->  df <- df_cost  (same reason)
+11_costs, section 20 (table 3 full costs): from Three-test revision and Unigold deck (Claude session)\revision_work\repro\scripts\16_table3_full_costs.R, added unchanged at the end of 11_costs (it was a separate script)
+11_costs, section 19 (figure S8): df <- readRDS("C:/Users/tchimpandule/OneDrive - Department of HIV and AIDS, MOH Malawi/Tiwonge PhD - PhD Project folder/Data/processed/hts_final_analytic.rds")  ->  df <- df_cost  (the same dataset, already loaded by 11_costs; reading it a second time ran out of memory)
+11_costs, section 19 (figure S8): out_dir <- commandArgs(TRUE)[1]  ->  out_dir <- OUT
+11_costs, section 19 (figure S8): from Three-test revision and Unigold deck (Claude session)\revision_work\repro\scripts\17_figure_S8.R, added unchanged at the end of 11_costs (it was a separate script)
+
+Documentation (7 Dec 2026):
+- every script starts with a header: paper, script, purpose, tables and figures, input, output, author, date and R version;
+- comments updated, without changing code: 07 (input path),
+  08 (output folder), 09 (old script numbers removed), 12 (costing script name,
+  ART cost 78.02/yr in 2025 US$).
+
+Output added (7 Dec 2026):
+- 09_table2_regression: saves the intercept (log-odds) and the SD of the facility random intercept of the adjusted
+  model (table2_model_parameters.csv), reported in the last rows of table 2. The model itself is unchanged.
+
+Analyses removed (7 Dec 2026), because they are not reported in the paper:
+Repeat encounters are treated as a limitation in the Discussion only, with no sensitivity analysis, as agreed by the authors on 27 Nov 2026. So the repeat-encounter analysis is not shared:
+- script 10_repeat_encounters (likely repeat visits among T1+/T2+/T3- encounters) was removed; scripts 11 and 12 keep their numbers;
+- 12_uncertainty_psa: section B (cost scenarios excluding or adding encounters for possible double counting) was removed, with the count it alone used (fp_prev_inc). No other results change.
+- script 05_appendix_subgroup_table (diagnostic results by client characteristics) was removed; subgroup PPV and specificity were tabulated but not reported (appendix S7).
+- 09_table2_regression: the missing-indicator model from the original submission (and tableS4_or.csv, model_sizes.csv) was removed. The complete-case model is kept, saved as complete_case_check.csv, because the response to Reviewer 6 (comment 4) cites it (OR 39.30 vs 39.33). Table 2 is unchanged.
+- 08_reviewer_checks: the check of potential false positives among excluded irregular records (R3.2) was removed; it only fed the removed double-counting scenario. The irregular records are described in appendix tables S1 and S2 (script 02).
+Scripts merged and renumbered (7 Dec 2026):
+The lines above use the old script numbers. The scripts were then merged and renumbered 01-08:
+  01_data_loading       -> 01_data_loading (unchanged)
+  02_analytic_dataset   -> 02_analytic_dataset (unchanged)
+  03_flowchart          -> 03_flowchart, plus the implementation fidelity CI and facility counts from 08_reviewer_checks.
+                           The fidelity CI is now calculated from hts_analysis_all_tested.rds instead of typed-in counts
+                           (9,883,830 of 9,885,599); outputs implementation_fidelity.csv and facility_counts.csv.
+  04_table1_ppv         -> 04_table1_ppv (unchanged)
+  06_adjustment_factor  -> 05_adjustment_factor, plus figure S5 from 07_figure_S5 (added unchanged at the end,
+                           reading adjustment_factor_results.csv from the same output folder)
+  07_figure_S5          -> merged into 05_adjustment_factor
+  08_reviewer_checks    -> merged: missing values by covariate and the previous result of recent retesters into
+                           06_table2_regression (missing_by_covariate.csv, previous_test_by_time_category.csv,
+                           previous_result_by_time_since_last_test.csv); fidelity CI and facility counts into 03_flowchart
+  09_table2_regression  -> 06_table2_regression
+  11_costs              -> 07_costs
+  12_uncertainty_psa    -> 08_uncertainty_psa
+Output folders follow the new script names (output/05_adjustment_factor/ and so on).

@@ -1,0 +1,16 @@
+# Restricted encounter-level data: never commit
+Data/
+*.rds
+*.feather
+*.dta
+*.parquet
+HTS*.csv
+
+# Results (made by the scripts; may contain small cell counts)
+output/
+
+# RStudio and R session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
